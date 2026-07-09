@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { joinRoom, type MessageAction, type Room } from "trystero";
+import { joinRoom } from "@trystero-p2p/torrent";
+import { type MessageAction, type Room } from "trystero";
 import "./index.css";
 
 function App() {
@@ -19,14 +20,14 @@ function App() {
 
     const chat = room.makeAction<string>("chat");
     setChatAction(chat);
-    chat.onMessage = (data) => setChats([...chats, data]);
+    chat.onMessage = (data) => setChats((prev) => [...prev, data]);
   };
 
   const onChat = () => {
     if (chatAction == null) return;
     if (currentChat == "") return;
     chatAction.send(currentChat);
-    setChats([...chats, currentChat]);
+    setChats((prev) => [...prev, currentChat]);
     setCurrentChat("");
   };
 
